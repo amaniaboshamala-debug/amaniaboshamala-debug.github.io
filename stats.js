@@ -23,26 +23,45 @@
     if (cache[k] == null) cache[k] = await call('get', k);
     return cache[k];
   }
-  async function like(slug) {
-    if (liked(slug)) return cache['like_' + slug];
-    const n = await call('hit', 'like_' + slug);
-    if (n != null) { cache['like_' + slug] = n; ls.set(P + 'liked_' + slug, '1'); }
-    return n;
+  async function setLike(slug, on) {
+    const key = 'like_' + slug;
+    let n;
+    if (on) n = await call('hit', key);
+    else {
+      const cur = await call('get', key);
+      if (cur == null) return null;
+      try {
+        const r = await fetch(API + 'set/' + P + key + '?value=' + Math.max(0, cur - 1));
+        n = r.ok ? parseInt((await r.json()).value, 10) : null;
+      } catch (e) { n = null; }
+    }
+    if (n != null && isFinite(n)) { cache[key] = n; ls.set(P + 'liked_' + slug, on ? '1' : '0'); return n; }
+    return null;
+  }
+  function burst(btn) {
+    const box = btn.querySelector('.hrt'); if (!box) return;
+    for (let i = 0; i < 8; i++) {
+      const d = document.createElement('i');
+      d.className = 'spark'; d.style.setProperty('--a', (i * 45) + 'deg');
+      box.appendChild(d); setTimeout(() => d.remove(), 650);
+    }
   }
   function wireLike(btn, slug) {
-    const num = btn.querySelector('span');
-    btn.classList.toggle('on', liked(slug));
-    const lbl = btn.querySelector('.lbl'); if (lbl) lbl.textContent = liked(slug) ? 'Liked' : 'Like';
-    btn.setAttribute('aria-pressed', liked(slug) ? 'true' : 'false');
+    const num = btn.querySelector('.num');
+    const paint = on => { btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.setAttribute('aria-label', on ? 'Unlike this project' : 'Like this project'); };
+    const bump = (n, up) => { num.classList.remove('up', 'down'); void num.offsetWidth; num.textContent = fmt(n); num.classList.add(up ? 'up' : 'down'); };
+    paint(liked(slug));
+    let busy = false;
     btn.onclick = async () => {
-      if (liked(slug)) return;
-      btn.classList.add('on', 'pop');
-      const n = await like(slug);
-      if (n == null) { btn.classList.remove('on', 'pop'); return; }
-      num.textContent = fmt(n);
-      if (lbl) lbl.textContent = 'Liked';
-      btn.setAttribute('aria-pressed', 'true');
-      setTimeout(() => btn.classList.remove('pop'), 400);
+      if (busy) return; busy = true;
+      const on = !liked(slug), before = cache['like_' + slug] || 0;
+      paint(on); bump(Math.max(0, before + (on ? 1 : -1)), on);
+      btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop');
+      if (on) burst(btn);
+      const n = await setLike(slug, on);
+      if (n == null) { paint(!on); bump(before, !on); }
+      else if (parseInt(num.textContent.replace(/,/g, ''), 10) !== n) num.textContent = fmt(n);
+      busy = false;
     };
   }
   window.PFStats = {
@@ -57,7 +76,7 @@
       }
       const btn = document.getElementById('like-btn');
       const l = await stat(slug, 'like');
-      if (btn && l != null) { btn.querySelector('span').textContent = fmt(l); wireLike(btn, slug); btn.hidden = false; }
+      if (btn && l != null) { btn.querySelector('.num').textContent = fmt(l); wireLike(btn, slug); btn.hidden = false; }
     },
     /* home showcase: shows the selected app's numbers */
     async card(slug) {
@@ -67,7 +86,7 @@
       row.dataset.slug = slug;
       const [v, l] = await Promise.all([stat(slug, 'view'), btn ? stat(slug, 'like') : null]);
       if (row.dataset.slug !== slug) return;
-      if (btn) { if (l != null) { btn.querySelector('span').textContent = fmt(l); wireLike(btn, slug); btn.hidden = false; } else btn.hidden = true; }
+      if (btn) { if (l != null) { btn.querySelector('.num').textContent = fmt(l); wireLike(btn, slug); btn.hidden = false; } else btn.hidden = true; }
       if (v != null) { vw.querySelector('b').textContent = fmt(v); vw.hidden = false; } else vw.hidden = true;
     }
   };
