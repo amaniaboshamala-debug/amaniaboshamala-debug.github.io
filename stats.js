@@ -32,13 +32,15 @@
   function wireLike(btn, slug) {
     const num = btn.querySelector('span');
     btn.classList.toggle('on', liked(slug));
+    const lbl = btn.querySelector('.lbl'); if (lbl) lbl.textContent = liked(slug) ? 'Liked' : 'Like';
     btn.setAttribute('aria-pressed', liked(slug) ? 'true' : 'false');
     btn.onclick = async () => {
       if (liked(slug)) return;
       btn.classList.add('on', 'pop');
       const n = await like(slug);
-      if (n == null) { btn.classList.remove('on'); return; }
+      if (n == null) { btn.classList.remove('on', 'pop'); return; }
       num.textContent = fmt(n);
+      if (lbl) lbl.textContent = 'Liked';
       btn.setAttribute('aria-pressed', 'true');
       setTimeout(() => btn.classList.remove('pop'), 400);
     };
