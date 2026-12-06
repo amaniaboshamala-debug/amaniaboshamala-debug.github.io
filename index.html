@@ -73,6 +73,30 @@ a{color:inherit}
 .views-badge svg{color:var(--accent)}
 .views-badge[hidden]{display:none}
 
+/* ================= EXPERIENCE ================= */
+.exp{background-image:radial-gradient(ellipse 640px 420px at 94% 0%, rgba(255,168,104,.24), rgba(255,168,104,0) 100%),radial-gradient(ellipse 640px 420px at 94% 100%, rgba(255,168,104,.24), rgba(255,168,104,0) 100%),radial-gradient(#E6DBCF 1.2px, transparent 1.2px);background-size:100% 100%,100% 100%,22px 22px}
+.exp .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(28px,5vh,56px)}
+.exp .head p{margin:0;max-width:420px;color:var(--muted)}
+.xD{position:relative;display:grid;gap:16px;max-width:1120px;margin:0 auto;padding-left:44px}
+.xD::before{content:"";position:absolute;left:9px;top:28px;bottom:28px;width:2px;background:linear-gradient(var(--accent),rgba(201,83,12,.15))}
+.xD .it{position:relative}
+.xD .it::before{content:"";position:absolute;left:-44px;top:50%;width:12px;height:12px;margin-top:-10px;border-radius:50%;background:#fff;border:4px solid var(--accent);box-shadow:0 0 0 6px rgba(201,83,12,.12)}
+.xD .card{display:grid;grid-template-columns:170px minmax(0,1fr) 260px;gap:28px;align-items:center;background:#fff;border:1px solid var(--border);border-radius:22px;padding:20px 26px;box-shadow:0 12px 28px rgba(120,60,20,.05);transition:transform .3s,box-shadow .3s,border-color .3s}
+.xD .card:hover{transform:translateX(6px);border-color:rgba(201,83,12,.35);box-shadow:0 18px 36px rgba(120,60,20,.09)}
+.xD .when{font-family:var(--mono);font-weight:800;font-size:14px;color:var(--accent)}
+.xD .when small{display:block;margin-top:5px;font-family:var(--sans);font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
+.xD h3{margin:0;font-size:19px;font-weight:800}
+.xD .sup{display:inline-block;margin:-2px 0 8px;padding:3px 10px;border-radius:999px;background:#E8F1FB;color:#1F5FA8;font-size:12px;font-weight:800;letter-spacing:.02em}
+.xD .org{margin:2px 0 6px;color:var(--accent-dark);font-weight:700;font-size:14.5px}
+.xD p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.xD .tags{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end}
+.xD .tags span{padding:5px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent-dark);font-size:12.5px;font-weight:700}
+@media (max-width:900px){
+  .xD{padding-left:34px}.xD::before{left:7px}.xD .it::before{left:-34px;top:26px;margin-top:0}
+  .xD .card{grid-template-columns:1fr;gap:8px;padding:18px 20px}
+  .xD .tags{justify-content:flex-start;margin-top:6px}
+}
+
 /* ================= HEADER ================= */
 .site-header{position:sticky;top:0;z-index:50;padding:18px 0;transition:padding .3s ease}
 .site-header.scrolled{padding:10px 0}
@@ -89,7 +113,7 @@ a{color:inherit}
 .menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:#fff;cursor:pointer;align-items:center;justify-content:center;color:var(--ink)}
 
 /* ================= HERO ================= */
-.hero{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;background-color:var(--cream);background-image:radial-gradient(circle at 92% 8%, rgba(255,168,104,.32), rgba(255,168,104,0) 34%),radial-gradient(circle at 4% 92%, rgba(255,186,120,.28), rgba(255,186,120,0) 32%),radial-gradient(#E6DBCF 1.2px, transparent 1.2px);background-size:100% 100%,100% 100%,22px 22px;margin-top:-90px;padding-top:96px}
+.hero{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;background-color:var(--cream);background-image:radial-gradient(circle at 92% 8%, rgba(255,168,104,.32), rgba(255,168,104,0) 34%),radial-gradient(circle at 4% 92%, rgba(255,186,120,.28), rgba(255,186,120,0) 32%),radial-gradient(#E6DBCF 1.2px, transparent 1.2px);background-size:100% 100%,100% 100%,22px 22px;margin-top:-120px;padding-top:126px}
 .hero-inner{width:100%;max-width:1320px;margin:0 auto;padding:6px 40px 16px;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2vh,22px)}
 .chips{display:flex;align-items:center;gap:10px;margin-bottom:clamp(14px,3.4vh,34px);position:relative;z-index:2}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:#fff;border:1px solid var(--border);border-radius:12px;font-weight:700;font-size:15px;box-shadow:0 6px 16px rgba(60,30,10,.05)}
@@ -166,7 +190,7 @@ a{color:inherit}
 .app-btn.active .app-name{color:var(--ink);font-weight:800}
 
 /* ================= SERVICES ================= */
-.services{background-image:radial-gradient(circle at 96% 90%, rgba(255,168,104,.26), rgba(255,168,104,0) 30%),radial-gradient(#E6DBCF 1.2px, transparent 1.2px);background-size:100% 100%,22px 22px}
+.services{background-image:radial-gradient(ellipse 640px 420px at 94% 100%, rgba(255,168,104,.24), rgba(255,168,104,0) 100%),radial-gradient(#E6DBCF 1.2px, transparent 1.2px);background-size:100% 100%,22px 22px}
 .services .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(24px,5vh,64px)}
 .services .head p{margin:0;max-width:420px;color:var(--muted)}
 .svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:48px}
@@ -186,7 +210,7 @@ a{color:inherit}
 .tools .sep{color:var(--accent)}
 
 /* ================= ABOUT ================= */
-.about{background-image:radial-gradient(circle at 96% 10%, rgba(255,168,104,.26), rgba(255,168,104,0) 30%),radial-gradient(#E6DBCF 1.2px, transparent 1.2px);background-size:100% 100%,22px 22px;line-height:1.75}
+.about{background-image:radial-gradient(ellipse 640px 420px at 94% 0%, rgba(255,168,104,.24), rgba(255,168,104,0) 100%),radial-gradient(ellipse 640px 420px at 6% 100%, rgba(255,168,104,.24), rgba(255,168,104,0) 100%),radial-gradient(#E6DBCF 1.2px, transparent 1.2px);background-size:100% 100%,100% 100%,22px 22px;line-height:1.75}
 .about .lead{margin:10px 0 0;max-width:680px;font-size:clamp(16px,2.4vh,20px);color:var(--muted)}
 .about-row{display:flex;align-items:center;gap:72px;margin-top:clamp(24px,4.5vh,56px)}
 .about-photo{flex:0 0 340px;display:flex;justify-content:center}
@@ -210,7 +234,7 @@ a{color:inherit}
 .mini-label{margin:14px 0 0;font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2)}
 
 /* ================= CONTACT ================= */
-.contact{background-image:radial-gradient(circle at 4% 20%, rgba(255,168,104,.24), rgba(255,168,104,0) 30%),radial-gradient(#E6DBCF 1.2px, transparent 1.2px);background-size:100% 100%,22px 22px;padding-bottom:0}
+.contact{background-image:radial-gradient(ellipse 640px 420px at 6% 0%, rgba(255,168,104,.24), rgba(255,168,104,0) 100%),radial-gradient(#E6DBCF 1.2px, transparent 1.2px);background-size:100% 100%,22px 22px;padding-bottom:0}
 .contact-row{display:flex;gap:64px;align-items:flex-start}
 .contact-left{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:clamp(12px,2.2vh,22px)}
 .contact-left > p{margin:0;max-width:440px;color:var(--muted)}
@@ -332,6 +356,7 @@ textarea.field{resize:vertical;min-height:clamp(80px,12vh,120px)}
       <nav class="nav-links" id="nav-links" aria-label="Main">
         <a href="#apps">Apps</a>
         <a href="#services">Services</a>
+        <a href="#experience">Experience</a>
         <a href="#about">About</a>
         <a href="#contact">Contact me</a>
         <span class="nav-pill" aria-hidden="true"></span>
@@ -486,6 +511,8 @@ textarea.field{resize:vertical;min-height:clamp(80px,12vh,120px)}
 </section>
 
 <!-- ================= ABOUT ================= -->
+<section class="section exp" id="experience"><div class="wrap"><div class="head reveal"><div><span class="eyebrow">Experience</span><h2 class="h2" style="margin-top:10px">My journey</h2></div><p>Training, team work and study that shaped how I build apps today.</p></div><div class="xD"><div class="it reveal"><div class="card"><div class="when">Sep – Nov 2026<small>Training</small></div><div><h3>Flutter Developer Trainee</h3><div class="org">Ajyal Association for Creativity &amp; Development · Gaza</div><div class="sup">Supported by UNDP</div><p>Built complete apps with Clean Architecture, turning Figma designs into responsive screens connected to REST APIs.</p></div><div class="tags"><span>Clean Architecture</span><span>GetX</span><span>Cubit</span><span>REST APIs</span></div></div></div><div class="it reveal"><div class="card"><div class="when">2026<small>Team lead</small></div><div><h3>Team Leader &amp; Flutter Developer · Barq</h3><div class="org">Led a team of 4 · Customer &amp; driver apps</div><p>Led the team from planning to delivery, and built the notifications system for both apps: FCM push, deep links and an in-app inbox.</p></div><div class="tags"><span>Leadership</span><span>FCM</span><span>go_router</span><span>Dio</span></div></div></div><div class="it reveal"><div class="card"><div class="when">Jul – Sep 2026<small>Course</small></div><div><h3>Advanced Flutter</h3><div class="org">Online</div><p>State management at scale, networking, localization and animations.</p></div><div class="tags"><span>Cubit / BLoC</span><span>Hydrated Bloc</span><span>Dio</span><span>Animations</span></div></div></div><div class="it reveal"><div class="card"><div class="when">2021 – 2025<small>Education</small></div><div><h3>BSc in Computer Science</h3><div class="org">Al-Azhar University · Gaza</div><p>Graduated with a GPA of 83.6%.</p></div><div class="tags"><span>OOP</span><span>Data structures</span><span>Algorithms</span></div></div></div><div class="it reveal"><div class="card"><div class="when">Jun – Sep 2023<small>Course</small></div><div><h3>Flutter Fundamentals</h3><div class="org">Code Center · Gaza</div><p>Dart and OOP basics, Flutter widgets, layouts, navigation and forms.</p></div><div class="tags"><span>Dart</span><span>Widgets</span><span>Navigation</span></div></div></div></div></div></section>
+
 <section class="section about" id="about">
   <div class="wrap">
     <div class="reveal">
@@ -561,7 +588,7 @@ textarea.field{resize:vertical;min-height:clamp(80px,12vh,120px)}
 
     <footer class="site-footer">
       <a class="brand" href="#top"><span class="logo" aria-hidden="true">&lt;A/M&gt;</span>Amani Mosa</a>
-      <nav aria-label="Footer"><a href="#apps">Apps</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+      <nav aria-label="Footer"><a href="#apps">Apps</a><a href="#services">Services</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
       <span class="copy">© <span id="year">2026</span> Amani Mosa. Built with care.</span>
     </footer>
   </div>
