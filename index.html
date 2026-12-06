@@ -49,6 +49,13 @@ a{color:inherit}
 .btn:hover svg.arrow{transform:translateX(4px)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
 
+
+/* profile views badge */
+.views-badge{display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding:9px 16px;border-radius:12px;background:#fff;border:1px dashed var(--line);font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.views-badge b{color:var(--accent);font-size:14px}
+.views-badge svg{color:var(--accent)}
+.views-badge[hidden]{display:none}
+
 /* ================= HEADER ================= */
 .site-header{position:sticky;top:0;z-index:50;padding:18px 0;transition:padding .3s ease}
 .site-header.scrolled{padding:10px 0}
@@ -389,6 +396,7 @@ textarea.field{resize:vertical;min-height:clamp(80px,12vh,120px)}
       <!-- Put your CV file in the assets folder with this exact name -->
       <a class="btn btn-ghost" href="Amani-Mosa-CV.pdf" download><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download CV</a>
     </div>
+    <div class="hero-anim d3"><span class="views-badge" id="views-badge" hidden><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b id="views-n">0</b> profile views</span></div>
   </div>
   <div class="hero-foot hero-anim d4">
     <span class="scroll"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>Scroll to see my work</span>
@@ -780,6 +788,25 @@ const APPS = [
     } finally { btn.disabled = false; btn.style.opacity = 1; }
   });
   document.getElementById('year').textContent = new Date().getFullYear();
+})();
+
+/* ---------- profile views counter (countapi.mileshilliard.com) ----------
+   Counts one view per visitor session. Hidden if the service is down. */
+(function(){
+  const KEY = 'amani_mosa_portfolio_views';
+  const API = 'https://countapi.mileshilliard.com/api/v1/';
+  let seen = false;
+  try { seen = sessionStorage.getItem(KEY) === '1'; } catch(e) {}
+  fetch(API + (seen ? 'get/' : 'hit/') + KEY)
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(d => {
+      const n = parseInt(d.value, 10);
+      if (!isFinite(n)) return;
+      try { sessionStorage.setItem(KEY, '1'); } catch(e) {}
+      document.getElementById('views-n').textContent = n.toLocaleString('en-US');
+      document.getElementById('views-badge').hidden = false;
+    })
+    .catch(() => {});
 })();
 </script>
 </body>
