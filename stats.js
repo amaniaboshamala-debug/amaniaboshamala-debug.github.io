@@ -63,11 +63,11 @@
     async card(slug) {
       const row = document.getElementById('s-stats'), btn = document.getElementById('s-like'), vw = document.getElementById('s-views');
       if (!row) return;
-      if (!slug) { btn.hidden = vw.hidden = true; return; }
+      if (!slug) { if (btn) btn.hidden = true; vw.hidden = true; return; }
       row.dataset.slug = slug;
-      const [v, l] = await Promise.all([stat(slug, 'view'), stat(slug, 'like')]);
+      const [v, l] = await Promise.all([stat(slug, 'view'), btn ? stat(slug, 'like') : null]);
       if (row.dataset.slug !== slug) return;
-      if (l != null) { btn.querySelector('span').textContent = fmt(l); wireLike(btn, slug); btn.hidden = false; } else btn.hidden = true;
+      if (btn) { if (l != null) { btn.querySelector('span').textContent = fmt(l); wireLike(btn, slug); btn.hidden = false; } else btn.hidden = true; }
       if (v != null) { vw.querySelector('b').textContent = fmt(v); vw.hidden = false; } else vw.hidden = true;
     }
   };
